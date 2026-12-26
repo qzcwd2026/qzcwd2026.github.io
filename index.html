@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2026 全球科技公司综合实力 TOP 30 · 五维雷达图</title>
+<meta name="description" content="不比市值，不比营收。用技术广度、技术深度、创新能力、产业影响力、长期竞争力五个维度，独立评选 2026 年全球科技公司综合实力 TOP 30。">
+<meta name="theme-color" content="#0b0f16">
+<meta property="og:type" content="website">
+<meta property="og:title" content="2026 全球科技公司综合实力 TOP 30">
+<meta property="og:description" content="不比市值，不比营收。五维加权：广度 25% · 深度 25% · 创新 20% · 影响力 15% · 长期 15%。点开看完整榜单和五维雷达图。">
+<meta property="og:url" content="https://qzcwd2026.github.io/">
+<meta property="og:image" content="https://qzcwd2026.github.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230b0f16'/><polygon points='32,10 54,26 46,52 18,52 10,26' fill='none' stroke='%235aa7ff' stroke-width='4'/><polygon points='32,20 45,29 40,44 24,44 19,29' fill='%235aa7ff' fill-opacity='.35'/></svg>">
+<style>
+:root{--surface-1:#f7f8fa;--surface-2:#fff;--bg-neutral:#eceff3;--text-primary:#14171c;--text-secondary:#5c6470;--text-muted:#8a919c;--border:#e3e6eb;--border-strong:#c7cdd6;--fill-accent:#257de0;--font-sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;--c-us:#257de0;--c-cn:#f47230;--c-tw:#00b894;--c-kr:#f2a600;--c-eu:#ee7fac;--c-jp:#008a17;--c-p1:#257de0;--c-p2:#f47230;--grid:#e7e7e7;--axis:#c2c2c2;color-scheme:light dark;}
+@media (prefers-color-scheme: dark){:root{--surface-1:#101215;--surface-2:#1a1d21;--bg-neutral:#262a30;--text-primary:#f1f3f5;--text-secondary:#a2a9b4;--text-muted:#7d858f;--border:#2a2f36;--border-strong:#3d444d;--fill-accent:#4c9aff;--c-us:#338ced;--c-cn:#e76624;--c-tw:#00a888;--c-kr:#d28e05;--c-eu:#e24d8b;--c-jp:#0aac23;--c-p1:#338ced;--c-p2:#e76624;--grid:#303030;--axis:#474747;}}
+*{box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;}
+body{margin:0;background:var(--surface-1);color:var(--text-primary);font-family:var(--font-sans);-webkit-font-smoothing:antialiased;}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px;}
+.hero{background:#0b0f16;color:#f5f7fa;padding:44px 0 36px;}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.12em;color:#86b9ff;margin-bottom:18px;font-weight:600;}
+.kicker:before{content:"";width:22px;height:2px;background:#3d8bff;display:inline-block;}
+.hero h1{font-size:clamp(36px,10.5vw,60px);line-height:1.1;margin:0 0 18px;font-weight:800;letter-spacing:-.01em;}
+.hero h1 .hl{color:#5aa7ff;}
+.hero .lead{font-size:15px;line-height:1.85;color:#b9c2cf;margin:0 0 24px;max-width:560px;}
+.stats{display:flex;margin:0 0 22px;border-top:1px solid rgba(255,255,255,.12);border-bottom:1px solid rgba(255,255,255,.12);}
+.stats>div{flex:1;padding:14px 0 12px;min-width:0;}
+.stats>div+div{border-left:1px solid rgba(255,255,255,.12);padding-left:16px;}
+.stats b{display:block;font-size:24px;font-weight:700;color:#fff;line-height:1.15;font-variant-numeric:tabular-nums;}
+.stats span{font-size:11.5px;color:#93a0b3;letter-spacing:.03em;}
+.scrollhint{font-size:12px;color:#7f8ea3;display:flex;align-items:center;gap:8px;}
+.scrollhint:after{content:"";width:1px;height:18px;background:#3d8bff;display:inline-block;}
+.sec{padding-top:42px;}
+.sechead{display:flex;align-items:baseline;gap:10px;margin:0 0 12px;}
+.sechead .num{font-size:12px;font-weight:700;color:var(--fill-accent);letter-spacing:.08em;font-variant-numeric:tabular-nums;}
+.sechead h2{font-size:22px;line-height:1.3;margin:0;font-weight:700;}
+.p{font-size:14px;line-height:1.8;color:var(--text-secondary);margin:0 0 16px;}
+.dims{border-top:1px solid var(--border);margin:0 0 16px;}
+.dim{display:grid;grid-template-columns:1fr auto;gap:3px 12px;padding:11px 0;border-bottom:1px solid var(--border);}
+.dim b{font-size:14px;font-weight:600;}
+.dim i{font-style:normal;font-size:12px;color:var(--fill-accent);font-weight:700;font-variant-numeric:tabular-nums;}
+.dim p{grid-column:1/-1;margin:0;font-size:12.5px;line-height:1.65;color:var(--text-secondary);}
+.rules{display:flex;flex-direction:column;gap:8px;}
+.rule{background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:12px 14px;}
+.rule b{display:block;font-size:13.5px;margin-bottom:4px;}
+.rule b:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--fill-accent);margin-right:7px;vertical-align:2px;}
+.rule p{margin:0;font-size:12.5px;line-height:1.7;color:var(--text-secondary);}
+.panel{background:var(--surface-2);border:1px solid var(--border);border-radius:16px;padding:12px;margin-bottom:14px;}
+.ctl{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin:0 0 10px;}
+.ctl label{font-size:12.5px;color:var(--text-secondary);flex:0 0 auto;}
+.ctl select{font:inherit;font-size:13px;max-width:100%;flex:1 1 120px;min-width:0;padding:8px 10px;border:1px solid var(--border-strong);border-radius:9px;background:var(--surface-1);color:var(--text-primary);}
+.presets{display:flex;gap:7px;overflow-x:auto;padding:0 0 4px;margin:0 0 10px;scrollbar-width:none;}
+.presets::-webkit-scrollbar{display:none;}
+.chip{flex:0 0 auto;white-space:nowrap;font:inherit;font-size:12px;padding:6px 11px;border-radius:999px;border:1px solid var(--border-strong);background:var(--surface-1);color:var(--text-secondary);cursor:pointer;-webkit-appearance:none;appearance:none;}
+.chip[aria-pressed="true"]{border-color:var(--fill-accent);color:var(--fill-accent);font-weight:600;}
+.lg{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:12px;color:var(--text-secondary);margin:0 0 12px;}
+.lg span{display:inline-flex;align-items:center;gap:5px;}
+.sw{width:10px;height:10px;border-radius:2px;display:inline-block;flex:0 0 10px;}
+.top{display:flex;flex-wrap:wrap;gap:14px;align-items:center;}
+.radar{flex:0 1 300px;width:100%;max-width:300px;min-width:0;margin:0 auto;}
+.detail{flex:1 1 230px;min-width:0;}
+.who{display:flex;align-items:center;gap:7px;font-size:13.5px;flex-wrap:wrap;}
+.who+.who{margin-top:8px;}
+.dot{width:10px;height:10px;border-radius:2px;flex:0 0 10px;}
+.wn{font-weight:600;}
+.wm{color:var(--text-secondary);font-size:12px;font-variant-numeric:tabular-nums;}
+.take{font-size:12.5px;line-height:1.65;color:var(--text-secondary);margin:4px 0 0;padding-left:17px;}
+.rows{margin-top:12px;display:flex;flex-direction:column;gap:9px;}
+.row{display:grid;grid-template-columns:44px 30px 1fr 34px;gap:8px;align-items:center;font-size:12.5px;}
+.lab{color:var(--text-secondary);}
+.val{font-weight:600;font-variant-numeric:tabular-nums;}
+.cv{color:var(--text-secondary);font-variant-numeric:tabular-nums;text-align:right;}
+.meter{position:relative;height:8px;background:var(--bg-neutral);border-radius:4px;}
+.fill{height:100%;border-radius:4px;}
+.tick{position:absolute;top:-3px;width:2px;height:14px;border-radius:1px;transform:translateX(-1px);}
+.g1{fill:none;stroke:var(--grid);stroke-width:1;}
+.g2{fill:none;stroke:var(--axis);stroke-width:1;}
+.sp{stroke:var(--grid);stroke-width:1;}
+.axl{fill:var(--text-secondary);font-size:11px;font-family:var(--font-sans);}
+.mxl{fill:var(--text-secondary);font-size:12px;font-family:var(--font-sans);}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}
+.card{display:flex;flex-direction:column;align-items:stretch;background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:7px 8px 2px;cursor:pointer;font:inherit;color:inherit;text-align:left;-webkit-appearance:none;appearance:none;}
+.card:hover{border-color:var(--border-strong);}
+.card[aria-pressed="true"]{border:2px solid var(--fill-accent);padding:6px 7px 1px;}
+.chead{display:flex;align-items:center;gap:5px;width:100%;min-width:0;}
+.rk{font-size:11px;color:var(--text-muted);min-width:15px;font-variant-numeric:tabular-nums;}
+.nm{flex:1;min-width:0;font-size:12.5px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.sc{font-size:12.5px;font-weight:600;font-variant-numeric:tabular-nums;}
+.regline{font-size:11px;color:var(--text-muted);margin:0 0 8px;}
+.takes{list-style:none;margin:0;padding:0;counter-reset:t;}
+.takes li{counter-increment:t;position:relative;padding:0 0 14px 32px;margin:0 0 14px;border-bottom:1px solid var(--border);}
+.takes li:last-child{border-bottom:0;margin-bottom:0;padding-bottom:0;}
+.takes li:before{content:counter(t,decimal-leading-zero);position:absolute;left:0;top:1px;font-size:12px;font-weight:700;color:var(--fill-accent);font-variant-numeric:tabular-nums;}
+.takes b{display:block;font-size:14px;margin-bottom:3px;}
+.takes p{margin:0;font-size:13px;line-height:1.8;color:var(--text-secondary);}
+footer{border-top:1px solid var(--border);margin-top:44px;padding:22px 0 40px;}
+footer p{margin:0 0 6px;font-size:11.5px;line-height:1.75;color:var(--text-muted);}
+.copyrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0 14px;}
+.copy{font:inherit;font-size:12.5px;font-weight:600;padding:8px 14px;border-radius:999px;border:1px solid var(--border-strong);background:var(--surface-2);color:var(--text-primary);cursor:pointer;}
+.copy:active{opacity:.7;}
+.copymsg{font-size:12px;color:var(--fill-accent);}
+.url{font-size:12.5px;color:var(--text-secondary);letter-spacing:.02em;margin:0 0 14px;font-variant-numeric:tabular-nums;}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+@media(min-width:560px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;}}
+@media(min-width:680px){.radar{flex-basis:320px;max-width:320px;}.hero{padding:64px 0 48px;}.sechead h2{font-size:24px;}}
+@media(min-width:760px){.grid{grid-template-columns:repeat(4,minmax(0,1fr));}}
+</style>
+</head>
+<body>
+<header class="hero">
+<div class="wrap">
+<div class="kicker">2026 · 独立科技实力评选</div>
+<h1>全球科技公司<br>综合实力 <span class="hl">TOP 30</span></h1>
+<p class="lead">不比市值，不比营收。只看五件事：技术有多广、扎得有多深、能不能定义下一代、别人绕不绕得开、五年后还在不在牌桌上。</p>
+<div class="stats">
+<div><b>30</b><span>家公司</span></div>
+<div><b>6</b><span>个国家 / 地区</span></div>
+<div><b>95.0</b><span>榜首得分</span></div>
+</div>
+<div class="scrollhint">往下看评选规则、五维雷达图和完整榜单</div>
+</div>
+</header>
+
+<main>
+<section class="wrap sec">
+<div class="sechead"><span class="num">01</span><h2>怎么算这个分</h2></div>
+<p class="p">五个维度各打 1–10 分，按权重相加后乘 10，得到百分制总分。分数只用来排序，相差 1.5 分以内基本视为同一档。</p>
+<div class="dims">
+<div class="dim"><b>技术广度</b><i>25%</i><p>覆盖多少重要科技领域，技术版图是否完整、能否跨领域复用。</p></div>
+<div class="dim"><b>技术深度</b><i>25%</i><p>核心技术的壁垒、原创性与全球领先程度，是否掌握不可替代的环节。</p></div>
+<div class="dim"><b>创新能力</b><i>20%</i><p>基础研究、已交付的技术突破和持续迭代速度。</p></div>
+<div class="dim"><b>产业影响力</b><i>15%</i><p>对全球产业链、技术标准和其他企业的实际影响。</p></div>
+<div class="dim"><b>长期竞争力</b><i>15%</i><p>研发体系、技术积累、组织与投入的可持续性。</p></div>
+</div>
+<div class="rules">
+<div class="rule"><b>单域封顶</b><p>只做一个环节的公司，广度最高只能拿 5 分左右，总分封顶约 87.5，所以台积电、ASML、SpaceX 再强也进不了前四。</p></div>
+<div class="rule"><b>只算已兑现</b><p>已量产、已商用、已规模化部署或被独立验证的技术才算数；路线图和样机只影响“长期竞争力”。</p></div>
+<div class="rule"><b>只算自己的</b><p>合作伙伴的能力不计入自身深度，比如 Apple 的云端大模型依赖 Google 合作、Microsoft 的前沿模型依赖 OpenAI。</p></div>
+</div>
+</section>
+
+<section class="wrap sec">
+<div class="sechead"><span class="num">02</span><h2>五维雷达图</h2></div>
+<p class="p">默认把台积电和 Google 叠在一起：一个“深度拉满、广度收窄”，一个“五项全满”。点下面的小图或换一组对比，都能看到形状的变化。</p>
+<div class="panel">
+<div class="ctl">
+<label for="mainSel">主看</label><select id="mainSel"></select>
+<label for="cmpSel">对比</label><select id="cmpSel"></select>
+</div>
+<div class="presets" id="presets"></div>
+<div class="lg">
+<span><svg width="20" height="8" aria-hidden="true"><line x1="0" y1="4" x2="20" y2="4" stroke="var(--c-p1)" stroke-width="2"/></svg>主看</span>
+<span><svg width="20" height="8" aria-hidden="true"><line x1="0" y1="4" x2="20" y2="4" stroke="var(--c-p2)" stroke-width="2" stroke-dasharray="5 3"/></svg>对比</span>
+</div>
+<div class="top">
+<div class="radar"><svg id="mainSvg" viewBox="0 0 300 246" width="100%" role="img" aria-label="五维雷达图"></svg></div>
+<div class="detail" id="detail"></div>
+</div>
+</div>
+<div class="lg" aria-label="地区图例">
+<span><span class="sw" style="background:var(--c-us)"></span>美国</span>
+<span><span class="sw" style="background:var(--c-cn)"></span>中国</span>
+<span><span class="sw" style="background:var(--c-tw)"></span>中国台湾</span>
+<span><span class="sw" style="background:var(--c-kr)"></span>韩国</span>
+<span><span class="sw" style="background:var(--c-eu)"></span>欧洲</span>
+<span><span class="sw" style="background:var(--c-jp)"></span>日本</span>
+</div>
+</section>
+
+<section class="wrap sec">
+<div class="sechead"><span class="num">03</span><h2>完整榜单 TOP 30</h2></div>
+<p class="p">按总分从高到低排列，小图颜色代表总部所在地区。点任意一张卡片，上面的雷达图就会切到这家公司。</p>
+<div class="grid" id="grid"></div>
+</section>
+
+<section class="wrap sec">
+<div class="sechead"><span class="num">04</span><h2>几个有争议的名次</h2></div>
+<ol class="takes">
+<li><b>NVIDIA 为什么不是第一</b><p>按市值和 AI 热度它该是第一。但本榜广度占 25%：NVIDIA 广度 7.5，Google 9.5。如果认为深度和影响力该占六成以上，NVIDIA 就该排第一。</p></li>
+<li><b>台积电为什么只有第九</b><p>深度和影响力都是 10，但技术版图只有晶圆代工，广度 4.5。把它排第一的榜单，本质上是在排产业影响力，而不是综合技术实力。</p></li>
+<li><b>华为第四、三星第五</b><p>华为 88.3、三星 87.5，差距在误差范围内。华为胜在通信、芯片、系统、云和车的纵向整合；三星胜在存储和制造的横向覆盖。</p></li>
+<li><b>Apple 第七、Siemens 第八</b><p>两家同为 84.5 分，按技术深度打破平局。Apple 的 AI 能力依赖外部合作，自研服务器芯片延期；Siemens 是前十唯一的传统工业公司。</p></li>
+<li><b>Tesla 为什么只排第 23</b><p>EV 制造、FSD、Robotaxi、储能都是真东西；但 Optimus 和 AI5 都还没量产。按“不把预测当事实”，它只能排在 CATL、BYD、AMD 附近。</p></li>
+<li><b>Intel 守在第 30</b><p>广度还在、深度掉队：x86、代工、先进封装、FPGA、网络仍比多数公司完整，但代工亏损、制程落后、AI 加速器份额低。</p></li>
+</ol>
+</section>
+</main>
+
+<footer>
+<div class="wrap">
+<div class="copyrow"><button type="button" class="copy" id="copyBtn">复制本页链接</button><span class="copymsg" id="copyMsg" aria-live="polite"></span></div>
+<p class="url">qzcwd2026.github.io</p>
+<p>数据截至 2026-12-26。部分 2026 年数字来自公司口径或第三方估算，未经独立审计。</p>
+<p>独立评选 · 五维加权模型（25 / 25 / 20 / 15 / 15）· 不构成投资建议</p>
+</div>
+</footer>
+
+<p id="live" class="sr-only" aria-live="polite" aria-atomic="true"></p>
+
+<script>
+(function(){
+var AXS=["广度","深度","创新","影响力","长期"];
+var DATA=[
+{r:1,n:"Google",full:"Alphabet（Google）",c:"us",reg:"美国",s:95.0,v:[9.5,9.5,9.5,9.5,9.5],t:"唯一五个维度全部 9.5 的公司。"},
+{r:2,n:"NVIDIA",full:"NVIDIA",c:"us",reg:"美国",s:92.0,v:[7.5,10,9.5,10,9.5],t:"深度与影响力双满分；广度 7.5 是它没排第一的唯一原因。"},
+{r:3,n:"Microsoft",full:"Microsoft",c:"us",reg:"美国",s:90.8,v:[9,9,9,9.5,9],t:"广度仅次于 Google，深度差半档；前沿模型依赖 OpenAI。"},
+{r:4,n:"华为",full:"华为",c:"cn",reg:"中国",s:88.3,v:[9.5,8.5,8.5,8.5,9],t:"全球技术版图最完整的非美公司，前五里唯一的中国公司。"},
+{r:5,n:"三星电子",full:"三星电子",c:"kr",reg:"韩国",s:87.5,v:[9.5,8.5,8.5,8.5,8.5],t:"硬件覆盖最广：存储、代工、终端、显示多线并进。"},
+{r:6,n:"Amazon",full:"Amazon",c:"us",reg:"美国",s:84.8,v:[8.5,8.5,8,9,8.5],t:"云 + 自研芯片 + 物流机器人，软件和硬件都有实货。"},
+{r:7,n:"Apple",full:"Apple",c:"us",reg:"美国",s:84.5,v:[7.5,9,8.5,9,8.5],t:"消费科技最深，但技术版图偏窄，AI 靠外部合作补。"},
+{r:8,n:"Siemens",full:"Siemens",c:"eu",reg:"欧洲",s:84.5,v:[9,8.5,8,8.5,8],t:"工业科技的“隐形 Google”，前十唯一的传统工业公司。"},
+{r:9,n:"TSMC",full:"TSMC（台积电）",c:"tw",reg:"中国台湾",s:82.8,v:[4.5,10,9,10,9],t:"深度、影响力双 10 分；只做晶圆代工，广度 4.5 把它按在第九。"},
+{r:10,n:"SpaceX",full:"SpaceX",c:"us",reg:"美国",s:81.0,v:[4.5,9.5,9.5,8.5,9.5],t:"单领域深度与创新最强之一；可复用火箭和星链撑起第 10。"},
+{r:11,n:"Broadcom",full:"Broadcom",c:"us",reg:"美国",s:80.8,v:[6,9,8.5,9,8.5],t:"定制 AI ASIC + 网络交换，AI 基础设施的“隐形收费站”。"},
+{r:12,n:"Meta",full:"Meta",c:"us",reg:"美国",s:80.5,v:[7,8.5,8.5,8.5,8],t:"开源模型 + AI 眼镜 + 自研芯片，社交之外的硬件技术被低估。"},
+{r:13,n:"ASML",full:"ASML",c:"eu",reg:"欧洲",s:79.5,v:[3.5,10,9,9.5,9],t:"深度 10、影响力 9.5；广度 3.5 是全榜最低之一。"},
+{r:14,n:"Airbus",full:"Airbus",c:"eu",reg:"欧洲",s:78.8,v:[7,8.5,8,8.5,7.5],t:"民用干线飞机 + 航电飞控，欧洲航空航天的主心骨。"},
+{r:15,n:"OpenAI",full:"OpenAI",c:"us",reg:"美国",s:78.3,v:[4,9.5,9.5,9,8],t:"模型、芯片、算力开始全栈化；广度 4.0 和持续亏损拖住名次。"},
+{r:16,n:"Qualcomm",full:"Qualcomm",c:"us",reg:"美国",s:78.0,v:[6,8.5,8.5,8.5,8],t:"移动 SoC、5G 基带与汽车平台，连接技术的老牌深度玩家。"},
+{r:17,n:"Bosch",full:"Bosch",c:"eu",reg:"欧洲",s:78.0,v:[7.5,8,8,8,7.5],t:"汽车电子、工业自动化、传感器多线布局，德国制造的底座。"},
+{r:18,n:"ByteDance",full:"ByteDance（字节跳动）",c:"cn",reg:"中国",s:76.8,v:[6,8,8.5,8.5,8],t:"推荐算法、豆包 / Seed 大模型、Seedance 多模态，AI 应用层最锋利。"},
+{r:19,n:"Alibaba",full:"Alibaba（阿里巴巴）",c:"cn",reg:"中国",s:76.3,v:[7,7.5,8,8,8],t:"云 + 通义开源 + 平头哥芯片，中国 AI 基础设施最完整的一家。"},
+{r:20,n:"Synopsys",full:"Synopsys",c:"us",reg:"美国",s:76.0,v:[4.5,9,8,9,8.5],t:"EDA 与半导体 IP 的“卖水人”，芯片设计绕不开。"},
+{r:21,n:"ARM",full:"ARM",c:"eu",reg:"欧洲",s:75.8,v:[4,9,8.5,9,8.5],t:"指令集与 IP 授权，手机、服务器、汽车计算的地基。"},
+{r:22,n:"ABB",full:"ABB",c:"eu",reg:"欧洲",s:75.8,v:[7,8,7.5,8,7.5],t:"电气化、传动与工业机器人，欧洲工业自动化的另一极。"},
+{r:23,n:"Tesla",full:"Tesla",c:"us",reg:"美国",s:75.5,v:[5.5,8,8.5,8,8.5],t:"FSD、Robotaxi 有真东西；Optimus 与 AI5 还没量产，只排第 23。"},
+{r:24,n:"AMD",full:"AMD",c:"us",reg:"美国",s:75.3,v:[5.5,8.5,8.5,8,7.5],t:"CPU、GPU、FPGA 三线都在牌桌上，但每一项都差半档。"},
+{r:25,n:"CATL",full:"CATL（宁德时代）",c:"cn",reg:"中国",s:75.0,v:[4.5,8.5,8.5,8.5,8.5],t:"全球动力电池份额约 42%，钠离子已量产，固态还在路上。"},
+{r:26,n:"BYD",full:"BYD（比亚迪）",c:"cn",reg:"中国",s:75.0,v:[6,8,8,8,8],t:"整车 + 刀片电池 + 功率半导体，垂直整合最深；广度 6.0 限制上限。"},
+{r:27,n:"Applied Mat.",full:"Applied Materials",c:"us",reg:"美国",s:74.5,v:[5,8.5,8,8.5,8],t:"薄膜沉积、刻蚀、先进封装设备，半导体设备的平台型公司。"},
+{r:28,n:"SK Hynix",full:"SK Hynix",c:"kr",reg:"韩国",s:74.3,v:[4,9,8.5,8.5,8],t:"HBM 领跑，深度 9.0；只做存储，广度 4.0。"},
+{r:29,n:"Tokyo Electron",full:"Tokyo Electron",c:"jp",reg:"日本",s:73.8,v:[5,8.5,8,8,8],t:"涂胶显影、刻蚀、沉积、键合，日本半导体设备的代表。"},
+{r:30,n:"Intel",full:"Intel",c:"us",reg:"美国",s:73.0,v:[7,7.5,7.5,7.5,7],t:"广度还在、深度掉队；x86、代工和封装的底子把它留在榜尾。"}
+];
+var PRESETS=[
+{n:"台积电 × Google",m:8,c:0},
+{n:"华为 × 三星",m:3,c:4},
+{n:"Apple × Microsoft",m:6,c:2},
+{n:"SpaceX × Tesla",m:9,c:22},
+{n:"NVIDIA × TSMC",m:1,c:8}
+];
+var state={main:8,cmp:0};
+var p1="var(--c-p1)",p2="var(--c-p2)";
+function $(id){return document.getElementById(id);}
+function P(cx,cy,R,i,val){var a=(-90+i*72)*Math.PI/180,rr=R*val/10;return [cx+rr*Math.cos(a),cy+rr*Math.sin(a)];}
+function pts(cx,cy,R,v){return v.map(function(x,i){return P(cx,cy,R,i,x).map(function(n){return n.toFixed(1);}).join(",");}).join(" ");}
+function poly(cx,cy,R,g,cls){var q=[];for(var i=0;i<5;i++)q.push(P(cx,cy,R,i,g).map(function(n){return n.toFixed(1);}).join(","));return '<polygon points="'+q.join(" ")+'" class="'+cls+'"/>';}
+function spokes(cx,cy,R){var s="";for(var i=0;i<5;i++){var e=P(cx,cy,R,i,10);s+='<line x1="'+cx+'" y1="'+cy+'" x2="'+e[0].toFixed(1)+'" y2="'+e[1].toFixed(1)+'" class="sp"/>';}return s;}
+function miniSvg(d){var cx=70,cy=60,R=40,s="";
+ s+=poly(cx,cy,R,5,"g1")+poly(cx,cy,R,10,"g2")+spokes(cx,cy,R);
+ s+='<polygon points="'+pts(cx,cy,R,d.v)+'" style="fill:var(--c-'+d.c+');fill-opacity:.2;stroke:var(--c-'+d.c+');stroke-width:1.6;stroke-linejoin:round"/>';
+ var LP=[[70,12,"middle"],[111,51,"start"],[97,106,"start"],[43,106,"end"],[29,51,"end"]];
+ var L=["广","深","创","影","长"];
+ for(var i=0;i<5;i++)s+='<text x="'+LP[i][0]+'" y="'+LP[i][1]+'" text-anchor="'+LP[i][2]+'" class="axl">'+L[i]+'</text>';
+ return '<svg viewBox="0 0 140 112" width="100%" role="img" aria-label="'+d.full+' 五维评分：广度 '+d.v[0]+'，深度 '+d.v[1]+'，创新 '+d.v[2]+'，影响力 '+d.v[3]+'，长期 '+d.v[4]+'">'+s+'</svg>';
+}
+function mainSvg(a,b){var cx=150,cy=135,R=100,s="";
+ [2,4,6,8,10].forEach(function(g){s+=poly(cx,cy,R,g,g===10?"g2":"g1");});
+ s+=spokes(cx,cy,R);
+ if(b)s+='<polygon points="'+pts(cx,cy,R,b.v)+'" style="fill:var(--c-p2);fill-opacity:.07;stroke:var(--c-p2);stroke-width:2;stroke-dasharray:6 4;stroke-linejoin:round"/>';
+ s+='<polygon points="'+pts(cx,cy,R,a.v)+'" style="fill:var(--c-p1);fill-opacity:.14;stroke:var(--c-p1);stroke-width:2;stroke-linejoin:round"/>';
+ for(var i=0;i<5;i++){var e=P(cx,cy,R,i,a.v[i]);s+='<circle cx="'+e[0].toFixed(1)+'" cy="'+e[1].toFixed(1)+'" r="4" style="fill:var(--c-p1);stroke:var(--surface-2);stroke-width:2"/>';}
+ var LP=[[150,24,"middle"],[252,108,"start"],[218,236,"start"],[82,236,"end"],[48,108,"end"]];
+ for(var j=0;j<5;j++)s+='<text x="'+LP[j][0]+'" y="'+LP[j][1]+'" text-anchor="'+LP[j][2]+'" class="mxl">'+AXS[j]+'</text>';
+ return s;
+}
+function drawMain(){var a=DATA[state.main],b=state.cmp>=0?DATA[state.cmp]:null;
+ $("mainSvg").innerHTML=mainSvg(a,b);
+ $("mainSvg").setAttribute("aria-label","五维雷达图。主看 "+a.full+"：广度 "+a.v[0]+"，深度 "+a.v[1]+"，创新 "+a.v[2]+"，影响力 "+a.v[3]+"，长期 "+a.v[4]+"。"+(b?"对比 "+b.full+"：广度 "+b.v[0]+"，深度 "+b.v[1]+"，创新 "+b.v[2]+"，影响力 "+b.v[3]+"，长期 "+b.v[4]+"。":""));
+ var h='<div class="who"><span class="dot" style="background:'+p1+'"></span><span class="wn">'+a.full+'</span><span class="wm">#'+a.r+' · '+a.reg+' · '+a.s.toFixed(1)+' 分</span></div><p class="take">'+a.t+'</p>';
+ if(b)h+='<div class="who"><svg width="18" height="8" aria-hidden="true"><line x1="0" y1="4" x2="18" y2="4" stroke="'+p2+'" stroke-width="2" stroke-dasharray="5 3"/></svg><span class="wn">'+b.full+'</span><span class="wm">#'+b.r+' · '+b.reg+' · '+b.s.toFixed(1)+' 分</span></div>';
+ h+='<div class="rows">';
+ for(var i=0;i<5;i++){h+='<div class="row"><span class="lab">'+AXS[i]+'</span><span class="val">'+a.v[i].toFixed(1)+'</span><div class="meter" aria-hidden="true"><div class="fill" style="width:'+(a.v[i]*10)+'%;background:'+p1+'"></div>'+(b?'<span class="tick" style="left:'+(b.v[i]*10)+'%;background:'+p2+'"></span>':'')+'</div><span class="cv">'+(b?b.v[i].toFixed(1):"")+'</span></div>';}
+ h+='</div>';
+ $("detail").innerHTML=h;
+ $("live").textContent="主看 "+a.full+"，第 "+a.r+" 名，总分 "+a.s.toFixed(1)+(b?"；对比 "+b.full+"，第 "+b.r+" 名，总分 "+b.s.toFixed(1):"")+"。";
+ Array.prototype.forEach.call(document.querySelectorAll(".card"),function(c){c.setAttribute("aria-pressed",(+c.dataset.i===state.main)?"true":"false");});
+ Array.prototype.forEach.call(document.querySelectorAll(".chip"),function(c){var p=PRESETS[+c.dataset.p];c.setAttribute("aria-pressed",(p.m===state.main&&p.c===state.cmp)?"true":"false");});
+ $("mainSel").value=String(state.main);$("cmpSel").value=String(state.cmp);
+}
+function setPair(m,c){state.main=m;state.cmp=(c===m)?-1:c;drawMain();}
+function init(){
+ $("mainSel").innerHTML=DATA.map(function(d,i){return '<option value="'+i+'">'+d.r+'. '+d.n+' · '+d.s.toFixed(1)+'</option>';}).join("");
+ $("cmpSel").innerHTML='<option value="-1">无</option>'+DATA.map(function(d,i){return '<option value="'+i+'">'+d.r+'. '+d.n+' · '+d.s.toFixed(1)+'</option>';}).join("");
+ $("presets").innerHTML=PRESETS.map(function(p,i){return '<button type="button" class="chip" data-p="'+i+'" aria-pressed="false">'+p.n+'</button>';}).join("");
+ $("grid").innerHTML=DATA.map(function(d,i){return '<button type="button" class="card" data-i="'+i+'" aria-pressed="false" aria-label="第 '+d.r+' 名 '+d.full+'，总分 '+d.s.toFixed(1)+'，'+d.t+'点击设为主看"><span class="chead"><span class="rk">'+d.r+'</span><span class="nm">'+d.n+'</span><span class="sc">'+d.s.toFixed(1)+'</span></span>'+miniSvg(d)+'</button>';}).join("");
+ $("mainSel").addEventListener("change",function(e){var m=+e.target.value,c=(state.cmp===m)?-1:state.cmp;setPair(m,c);});
+ $("cmpSel").addEventListener("change",function(e){var v=+e.target.value;setPair(state.main,(v===state.main)?-1:v);});
+ $("presets").addEventListener("click",function(e){var c=e.target.closest(".chip");if(!c)return;var p=PRESETS[+c.dataset.p];setPair(p.m,p.c);});
+ $("grid").addEventListener("click",function(e){var c=e.target.closest(".card");if(!c)return;var m=+c.dataset.i,cmp=(state.cmp===m)?-1:state.cmp;setPair(m,cmp);});
+ var btn=$("copyBtn");if(btn){btn.addEventListener("click",function(){var txt=location.href;function ok(){var m=$("copyMsg");m.textContent="已复制";setTimeout(function(){m.textContent="";},1800);}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(ok,function(){fallback(txt,ok);});}else{fallback(txt,ok);}});}
+ function fallback(txt,ok){try{var ta=document.createElement("textarea");ta.value=txt;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();document.execCommand("copy");document.body.removeChild(ta);ok();}catch(err){}}
+ drawMain();
+}
+init();
+})();
+</script>
+</body>
+</html>
